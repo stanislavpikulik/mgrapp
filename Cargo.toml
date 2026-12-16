@@ -1,0 +1,17 @@
+[package]
+name = "mgrapp"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98"
+description = "Minimal Wayland application drawing a triangle"
+license = "MIT"
+
+[dependencies]
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"
